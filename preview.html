@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RankLens extension preview</title>
+<link rel="stylesheet" href="content.css">
+<link rel="stylesheet" href="popup.css">
+<style>
+  body { margin: 0; width: auto; background: #eef1f4; font-family: Inter, "Segoe UI", system-ui, sans-serif; color: #1f2937; }
+  .hero { padding: 40px 24px 28px; text-align: center; background: radial-gradient(70% 140% at 100% 0%, rgba(52,211,153,.45), transparent 60%), linear-gradient(135deg,#022c22,#065f46); color: #fff; }
+  .hero h1 { margin: 10px 0 6px; font-size: 34px; letter-spacing: -.03em; }
+  .hero p { margin: 0; color: #a7f3d0; }
+  .hero img { border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 60px; }
+  .label { display: inline-block; margin: 28px 0 10px; padding: 5px 12px; border-radius: 99px; background: #065f46; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+  .browser { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 20px 50px -20px rgba(16,24,40,.35); border: 1px solid #dfe3e8; }
+  .chrome { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #f1f3f4; border-bottom: 1px solid #e3e6ea; }
+  .chrome i { width: 11px; height: 11px; border-radius: 50%; background: #e5e7eb; display: inline-block; }
+  .chrome .addr { flex: 1; margin-left: 10px; padding: 6px 14px; border-radius: 99px; background: #fff; color: #5f6368; font-size: 13px; }
+  .chrome .ext { width: 26px; height: 26px; border-radius: 7px; background: #fff; display: grid; place-items: center; box-shadow: inset 0 0 0 2px #10b981; }
+  /* fake google */
+  .g { display: grid; grid-template-columns: minmax(0, 652px) 372px; gap: 40px; padding: 18px 28px 30px 160px; }
+  .gsearch { display: flex; align-items: center; gap: 22px; padding: 18px 28px 0; }
+  .gsearch .glogo { font: 700 26px "Product Sans", Arial, sans-serif; color: #4285f4; }
+  .gsearch .box { width: 600px; padding: 11px 18px; border-radius: 24px; box-shadow: 0 1px 6px rgba(32,33,36,.28); font-size: 15px; }
+  .res { margin-bottom: 26px; }
+  .res .cite { font-size: 12px; color: #202124; display: flex; align-items: center; gap: 8px; }
+  .res .cite span { width: 26px; height: 26px; border-radius: 50%; background: #f1f3f4; display: inline-grid; place-items: center; font-size: 12px; }
+  .res h3 { margin: 4px 0 3px; font: 400 20px Arial, sans-serif; color: #1a0dab; }
+  .res p { margin: 0; font: 14px/1.5 Arial, sans-serif; color: #4d5156; }
+  /* fake etsy */
+  .etsy { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; padding: 24px 28px 40px; min-height: 560px; }
+  .etsy .img { border-radius: 14px; background: linear-gradient(135deg,#f6efe6,#efe4d6); display: grid; place-items: center; height: 460px; font: 700 34px Georgia, serif; color: #3b2a20; text-align: center; padding: 30px; }
+  .etsy h2 { font: 400 22px Georgia, serif; margin: 0 0 8px; }
+  .etsy .price { font-size: 26px; font-weight: 700; margin: 10px 0; }
+  .etsy .buy { padding: 14px; border-radius: 24px; background: #222; color: #fff; text-align: center; font-weight: 700; margin-top: 16px; }
+  .etsy .rl-etsy { position: absolute; right: 22px; bottom: 22px; }
+  .row { display: grid; grid-template-columns: 360px 1fr; gap: 28px; align-items: start; }
+  .popup { width: 360px; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px -18px rgba(16,24,40,.45); background: #f6f7f9; }
+  .note { color: #6b7280; font-size: 14px; line-height: 1.6; }
+  .note b { color: #065f46; }
+  .egrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .ecard p { margin: 8px 0 2px; font-size: 13px; color: #222; }
+  .ecard > b { font-size: 15px; }
+  .eimg { height: 170px; border-radius: 12px; background: linear-gradient(135deg,#f6efe6,#efe4d6); display: grid; place-items: center; font: 700 18px Georgia, serif; color: #3b2a20; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <img src="icons/128.png" width="72" height="72" alt="">
+    <h1>RankLens – SEO Signals &amp; Etsy Toolkit</h1>
+    <p>Design preview · Google · Etsy · Page audit (numbers are sample values)</p>
+  </div>
+
+  <div class="wrap">
+    <span class="label">1 · GOOGLE SEARCH</span>
+    <div class="browser">
+      <div class="chrome"><i></i><i></i><i></i><div class="addr">google.com/search?q=text+repeater</div><div class="ext"><img src="icons/16.png" alt=""></div></div>
+      <div class="gsearch"><span class="glogo">Google</span><div class="box">text repeater</div></div>
+      <div style="padding: 0 28px 0 160px">
+        <div class="rl-strip"><span id="logo1"></span><b>text repeater</b>
+          <span class="rl-pill rl-pro">Volume <span class="lk"></span></span><span class="rl-pill rl-pro">CPC <span class="lk"></span></span><span class="rl-pill rl-pro">Trend <span class="lk"></span></span>
+          <span class="rl-pill rl-strong">Difficulty <b>62</b>/100</span><span class="rl-pill">Weak sites <b>1</b>/3</span></div>
+      </div>
+      <div class="g">
+        <div id="results"></div>
+        <div id="side"></div>
+      </div>
+    </div>
+
+    <span class="label">2 · ETSY SEARCH PAGE</span>
+    <div class="browser">
+      <div class="chrome"><i></i><i></i><i></i><div class="addr">etsy.com/search?q=crochet+bookmark</div><div class="ext"><img src="icons/16.png" alt=""></div></div>
+      <div style="padding: 10px 28px 28px"><div class="rl-strip rl-etsy-strip" id="estrip"></div><div class="egrid" id="cards"></div></div>
+    </div>
+
+    <span class="label">3 · ETSY LISTING PAGE</span>
+    <div class="browser">
+      <div class="chrome"><i></i><i></i><i></i><div class="addr">etsy.com/listing/4614531817/crochet-bookmark-pattern</div><div class="ext"><img src="icons/16.png" alt=""></div></div>
+      <div class="etsy">
+        <div class="img">Crochet Bookmark<br>Pattern PDF</div>
+        <div><h2>Crochet Bookmark Pattern PDF, Easy Beginner Book Lover Gift</h2><div class="price">$4.99</div><p class="note">Instant download · Digital file</p><div class="buy">Add to basket</div></div>
+        <div class="rl-etsy" id="etsy"></div>
+      </div>
+    </div>
+
+    <span class="label">4 · TOOLBAR POPUP</span>
+    <div class="row">
+      <div class="popup" id="popup"></div>
+      <div class="note">
+        <p><b>Page audit:</b> click the RankLens icon on any website for an SEO, AEO and GEO score with the fixes that matter most.</p>
+        <p><b>Tools tab:</b> open Keyword Research, Listing Audit, Listing Generator and the Shop Optimizer in one click.</p>
+        <p><b>Settings:</b> an ON/OFF button and a switch for every feature. Etsy checks only run when you press the button, so no credits are used by accident.</p>
+        <p><b>Green</b> = a weaker site you can outrank. <b style="color:#be123c">Red</b> = a strong site. Locked items (DR, DA, backlinks, volume) come with RankLens Pro.</p>
+      </div>
+    </div>
+  </div>
+
+<script src="preview.js"></script>
+</body>
+</html>

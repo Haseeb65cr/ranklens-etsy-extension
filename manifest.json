@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "RankLens – SEO Signals & Etsy Toolkit",
+  "short_name": "RankLens",
+  "version": "1.3.0",
+  "description": "SEO signals under every Google result, keyword difficulty, a one-click page audit, and Etsy keyword and listing checks.",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "RankLens", "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" } },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "activeTab", "tabs"],
+  "host_permissions": [
+    "https://ranklens.store/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.google.com/search*", "https://www.google.com.pk/search*", "https://www.google.co.uk/search*", "https://www.google.ca/search*", "https://www.google.com.au/search*"],
+      "js": ["common.js", "google.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.etsy.com/*"],
+      "js": ["common.js", "etsy.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

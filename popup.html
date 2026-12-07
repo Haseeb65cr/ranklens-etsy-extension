@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RankLens</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="icons/32.png" alt="" width="26" height="26"><div><b>RankLens</b><small>SEO Signals &amp; Etsy Toolkit</small></div></div>
+    <button id="power" class="power" title="Turn RankLens on or off" aria-pressed="true">ON</button>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="audit" aria-selected="true">Page audit</button>
+    <button role="tab" data-tab="tools" aria-selected="false">Tools</button>
+    <button role="tab" data-tab="settings" aria-selected="false">Settings</button>
+  </nav>
+
+  <section id="tab-audit" class="tab">
+    <p class="url" id="url">…</p>
+    <button class="btn wide" id="run">Audit this page</button>
+    <div id="result"></div>
+  </section>
+
+  <section id="tab-tools" class="tab" hidden>
+    <div class="grid">
+      <button class="tool" data-open="/?view=etsy-keywords"><span>🔎</span>Etsy Keyword Research</button>
+      <button class="tool" data-open="/?view=etsy-listing"><span>📝</span>Listing Audit</button>
+      <button class="tool" data-open="/?view=etsy-generator"><span>✨</span>Listing Generator</button>
+      <button class="tool" data-open="/?view=etsy-optimizer"><span>🩺</span>Shop Optimizer</button>
+      <button class="tool" data-open="/?view=audit"><span>✅</span>Site Audit</button>
+      <button class="tool" data-open="/?view=speed"><span>⚡</span>Speed Test</button>
+    </div>
+    <div class="acct" id="acct">Checking your account…</div>
+  </section>
+
+  <section id="tab-settings" class="tab" hidden>
+    <label class="sw"><span>Signals bar under Google results</span><input type="checkbox" data-key="gBar"></label>
+    <label class="sw"><span>Difficulty panel on Google</span><input type="checkbox" data-key="gSide"></label>
+    <label class="sw"><span>Keyword check on Etsy search</span><input type="checkbox" data-key="eSearch"></label>
+    <label class="sw"><span>Audit panel on Etsy listings</span><input type="checkbox" data-key="eListing"></label>
+    <label class="field"><span>RankLens address</span><input id="base" type="url" placeholder="https://ranklens.store"></label>
+    <p class="hint">Reload Google or Etsy after changing a setting.</p>
+  </section>
+  <script src="popup.js"></script>
+</body>
+</html>
